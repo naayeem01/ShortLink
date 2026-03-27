@@ -6,10 +6,13 @@ export async function GET(
   { params }: { params: Promise<{ shortId: string }> }
 ) {
   const { shortId } = await params;
-  const supabase = await createClient();
+  
+  // Use Admin Client to ensure we can see all links and log all clicks (bypasses RLS)
+  const { createAdminClient } = await import("@/lib/supabase/admin");
+  const adminSupabase = createAdminClient();
 
-  // 1. Fetch the original URL
-  const { data: link, error } = await supabase
+  // 1. Fetch the original URL (Using admin client to ensure we find any link)
+  const { data: link, error } = await adminSupabase
     .from("links")
     .select("id, original_url, clicks")
     .eq("short_id", shortId)
@@ -19,29 +22,26 @@ export async function GET(
     return NextResponse.redirect(new URL("/", request.url));
   }
 
-  // 2. Log click asynchronously (background)
-  const logClick = async () => {
-    try {
-      const { data: clickData } = await supabase.from("clicks").insert({
-        link_id: link.id,
-        user_agent: request.headers.get("user-agent"),
-        referrer: request.headers.get("referer"),
-      }).select().single();
+  // 2. Log click synchronously to ensure it finishes before redirect
+  try {
+    // Log detailed click
+    const userAgent = request.headers.get("user-agent");
+    const referrer = request.headers.get("referer");
 
-      if (clickData) {
-        await supabase
-          .from("links")
-          .update({ clicks: (link.clicks || 0) + 1 })
-          .eq("id", link.id);
-      }
-    } catch (err) {
-      console.error("TNXBD Click Logging Error:", err);
-    }
-  };
+    // Insert click record
+    await adminSupabase.from("clicks").insert({
+      link_id: link.id,
+      user_agent: userAgent,
+      referrer: referrer || "Direct",
+    });
 
-  // Execute in background
-  logClick();
+    // Increment click counter in links table
+    await adminSupabase.rpc('increment_clicks', { link_id: link.id });
+    
+  } catch (err) {
+    console.error("TNXBD Tracking Error:", err);
+  }
 
-  // 4. Redirect
+  // 3. Redirect
   return NextResponse.redirect(new URL(link.original_url));
 }
