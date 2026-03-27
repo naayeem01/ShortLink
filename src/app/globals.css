@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --primary: #2563eb;
+  --secondary: #64748b;
+  --border: #e2e8f0;
+  --card-bg: #ffffff;
+  --muted: #f8fafc;
+  --accent: #f1f5f9;
+}
+
+[data-theme='dark'] {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --primary: #3b82f6;
+  --secondary: #94a3b8;
+  --border: #1e293b;
+  --card-bg: #0f172a;
+  --muted: #1e293b;
+  --accent: #1e293b;
+}
+
+/* Force dark theme for admin as requested previously, but classic style */
+body {
+  background: #09090b;
+  color: #fafafa;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Classic Structured Cards */
+.classic-card {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  transition: all 0.2s ease;
+}
+
+.classic-card:hover {
+  border-color: #3f3f46;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* Glass Advanced - Simplified for Classic */
+.glass-advanced {
+  background: rgba(24, 24, 27, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: #18181b;
+  border: 1px solid #27272a;
+  transition: all 0.2s;
+}
+
+.glass-card:hover {
+  background: #27272a;
+}
+
+/* Typography */
+.font-display {
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+/* Premium Buttons - Classic Style */
+.btn-premium {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+}
+
+.btn-premium:hover {
+  background: #f3f4f6;
+  transform: translateY(-1px);
+}
+
+/* Animations - Subtle Only */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Shimmer - Very Subtle */
+@keyframes shimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite ease-in-out;
+}
+
+/* Custom Scrollbar - Minimalist */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
